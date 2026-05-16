@@ -6,14 +6,16 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class MessageDto(
     @SerialName("id")
+    @Serializable(with = FlexibleStringSerializer::class)
     val id: String = "",
     @SerialName("from")
-    val from: String,
+    val from: String = "",
     @SerialName("to")
     val to: String = "",
     @SerialName("data")
-    val data: MessagePayloadDto,
+    val data: MessagePayloadDto = MessagePayloadDto(),
     @SerialName("time")
+    @Serializable(with = FlexibleStringSerializer::class)
     val time: String? = null
 )
 
@@ -28,11 +30,11 @@ data class MessagePayloadDto(
 @Serializable
 data class TextPayloadDto(
     @SerialName("text")
-    val text: String
+    val text: String? = null
 )
 
 @Serializable
 data class ImagePayloadDto(
     @SerialName("link")
-    val link: String
+    val link: String? = null
 )

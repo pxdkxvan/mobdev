@@ -77,10 +77,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun render(state: AppUiState) {
         val isAuthorized = state.authState is AuthAuthorizedState
+        val isTwoPane = isTwoPane()
 
         authContainer.isVisible = !isAuthorized
-        singlePaneContainer?.isVisible = isAuthorized && !isLandscape()
-        twoPaneLayout?.isVisible = isAuthorized && isLandscape()
+        singlePaneContainer?.isVisible = isAuthorized && !isTwoPane
+        twoPaneLayout?.isVisible = isAuthorized && isTwoPane
         overlayContainer?.isVisible = state.selectedImagePath != null
 
         if (!isAuthorized) {
@@ -93,7 +94,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (isAuthorized) {
-            if (isLandscape()) {
+            if (isTwoPane) {
                 ensureFragment(
                     containerId = R.id.channelContainer,
                     tag = CHANNELS_TAG
@@ -164,7 +165,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun isLandscape() = channelContainer != null
+    private fun isTwoPane() = resources.getBoolean(R.bool.is_two_pane)
 
     companion object {
         private const val LOGIN_TAG = "login"

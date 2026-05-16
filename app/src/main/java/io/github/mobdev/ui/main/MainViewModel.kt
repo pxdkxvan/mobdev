@@ -168,23 +168,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun selectChannel(channelName: String) {
-        val messageState = messageCache[channelName] ?: MessageListUiState(
-            channelName = channelName,
+        val normalizedChannelName = normalizeChannelName(channelName)
+        val messageState = messageCache[normalizedChannelName] ?: MessageListUiState(
+            channelName = normalizedChannelName,
             isInitialLoading = true
         )
 
         _uiState.update { state ->
             state.copy(
-                selectedChannel = channelName,
+                selectedChannel = normalizedChannelName,
                 selectedImagePath = null,
-                currentMessageState = messageState.copy(channelName = channelName)
+                currentMessageState = messageState.copy(channelName = normalizedChannelName)
             )
         }
 
         if (messageState.messages.isEmpty() && !messageState.isInitialLoading) {
-            loadMessages(channelName, forceRefresh = false)
+            loadMessages(normalizedChannelName, forceRefresh = false)
         } else if (messageState.messages.isEmpty() && messageState.isInitialLoading) {
-            loadMessages(channelName, forceRefresh = false)
+            loadMessages(normalizedChannelName, forceRefresh = false)
         }
     }
 
@@ -208,7 +209,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         updateMessageState(channelName) { state ->
             state.copy(
                 draft = text,
-                sendErrorResId = null
+                sendErrorMessage = null
             )
         }
     }
@@ -281,7 +282,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         updateMessageState(channelName) { state ->
             state.copy(
                 isSending = true,
-                sendErrorResId = null
+                sendErrorMessage = null
             )
         }
 
@@ -299,7 +300,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         messages = updatedMessages,
                         draft = "",
                         isSending = false,
-                        sendErrorResId = null,
+                        sendErrorMessage = null,
                         scrollToBottomVersion = state.scrollToBottomVersion + 1
                     )
                 }
@@ -309,14 +310,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 updateMessageState(channelName) { state ->
                     state.copy(
                         isSending = false,
-                        sendErrorResId = R.string.messages_send_error
+                        sendErrorMessage = getApplication<Application>().getString(
+                            R.string.messages_send_error
+                        )
                     )
                 }
-            } catch (_: RemoteServiceException) {
+            } catch (exception: RemoteServiceException) {
                 updateMessageState(channelName) { state ->
                     state.copy(
                         isSending = false,
-                        sendErrorResId = R.string.messages_send_error
+                        sendErrorMessage = messageForRemoteError(
+                            code = exception.code,
+                            serverMessage = exception.serverMessage,
+                            fallbackResId = R.string.messages_send_error
+                        )
                     )
                 }
             }
@@ -483,7 +490,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 isInitialLoading = true,
                 initialErrorResId = null,
                 pagingErrorResId = null,
-                sendErrorResId = null
+                sendErrorMessage = null
             )
         }
 
@@ -573,5 +580,33 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             ),
             channelListState = ChannelListLoadingState
         )
+    }
+
+    private fun normalizeChannelName(channelName: String): String {
+        val normalized = channelName.trim()
+        if (normalized.isBlank()) {
+            return normalized
+        }
+
+        return if (normalized.endsWith("@channel")) {
+            normalized
+        } else {
+            "$normalized@channel"
+        }
+    }
+
+    private fun messageForRemoteError(
+        code: Int?,
+        serverMessage: String?,
+        fallbackResId: Int
+    ): String {
+        val cleanServerMessage = serverMessage?.takeUnless(String::isBlank)
+
+        return when {
+            cleanServerMessage != null && code != null -> "HTTP $code: $cleanServerMessage"
+            cleanServerMessage != null -> cleanServerMessage
+            code != null -> "HTTP $code"
+            else -> getApplication<Application>().getString(fallbackResId)
+        }
     }
 }

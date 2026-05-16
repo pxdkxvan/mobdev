@@ -12,6 +12,6 @@ data class MessageListUiState(
     val canLoadMore: Boolean = true,
     val initialErrorResId: Int? = null,
     val pagingErrorResId: Int? = null,
-    val sendErrorResId: Int? = null,
+    val sendErrorMessage: String? = null,
     val scrollToBottomVersion: Int = 0
 )

@@ -117,7 +117,7 @@ class MessageListFragment : Fragment() {
                 viewModel.uiState.collect { state ->
                     val username = (state.authState as? AuthAuthorizedState)?.username.orEmpty()
                     adapter.currentUsername = username
-                    backButton.isVisible = requireActivity().findViewById<View?>(R.id.channelContainer) == null
+                    backButton.isVisible = !resources.getBoolean(R.bool.is_two_pane)
                     render(state.currentMessageState)
                 }
             }
@@ -148,8 +148,8 @@ class MessageListFragment : Fragment() {
             else -> ""
         }
 
-        sendErrorView.isVisible = state.sendErrorResId != null
-        sendErrorView.text = state.sendErrorResId?.let(::getString).orEmpty()
+        sendErrorView.isVisible = state.sendErrorMessage != null
+        sendErrorView.text = state.sendErrorMessage.orEmpty()
 
         if (composerInput.text?.toString() != state.draft) {
             composerInput.setText(state.draft)

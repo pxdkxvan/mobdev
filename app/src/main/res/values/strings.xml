@@ -12,6 +12,9 @@
     <string name="channels_retry">Обновить</string>
     <string name="channels_empty">Список каналов пуст.</string>
     <string name="channels_error">Не удалось загрузить каналы.</string>
+    <string name="open_channel_hint">Имя канала или chat@channel</string>
+    <string name="open_channel_button">Открыть</string>
+    <string name="default_custom_channel">s408118@channel</string>
     <string name="logout">Выйти</string>
     <string name="select_chat">Выберите чат</string>
     <string name="select_chat_description">Список каналов находится слева.</string>

@@ -6,4 +6,7 @@ data object InvalidCredentialsException : ChatServiceException()
 
 data object UnauthorizedException : ChatServiceException()
 
-data object RemoteServiceException : ChatServiceException()
+data class RemoteServiceException(
+    val code: Int? = null,
+    val serverMessage: String? = null
+) : ChatServiceException()

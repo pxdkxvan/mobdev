@@ -11,6 +11,7 @@ import io.github.mobdev.network.model.MessageDto
 import io.github.mobdev.network.model.MessagePayloadDto
 import io.github.mobdev.network.model.MessageRequestDto
 import io.github.mobdev.network.model.TextPayloadDto
+import kotlinx.serialization.SerializationException
 import retrofit2.HttpException
 import java.io.IOException
 
@@ -89,7 +90,15 @@ class ChatRepository(
                 throw UnauthorizedException
             }
 
-            throw RemoteServiceException
+            throw RemoteServiceException(
+                code = exception.code(),
+                serverMessage = exception.response()?.errorBody()?.string()?.trim()
+            )
+        } catch (exception: SerializationException) {
+            throw RemoteServiceException(
+                code = null,
+                serverMessage = exception.message
+            )
         } catch (exception: IOException) {
             throw exception
         }
@@ -97,8 +106,12 @@ class ChatRepository(
 
     private fun mapMessage(messageDto: MessageDto): ChatMessage? {
         val content = when {
-            messageDto.data.text != null -> MessageContent.Text(messageDto.data.text.text)
-            messageDto.data.image != null -> MessageContent.Image(messageDto.data.image.link)
+            !messageDto.data.text?.text.isNullOrBlank() ->
+                MessageContent.Text(messageDto.data.text?.text.orEmpty())
+
+            !messageDto.data.image?.link.isNullOrBlank() ->
+                MessageContent.Image(messageDto.data.image?.link.orEmpty())
+
             else -> null
         } ?: return null
 

@@ -29,7 +29,10 @@ class AuthRepository(
                 throw InvalidCredentialsException
             }
 
-            throw RemoteServiceException
+            throw RemoteServiceException(
+                code = exception.code(),
+                serverMessage = exception.response()?.errorBody()?.string()?.trim()
+            )
         } catch (exception: IOException) {
             throw exception
         }

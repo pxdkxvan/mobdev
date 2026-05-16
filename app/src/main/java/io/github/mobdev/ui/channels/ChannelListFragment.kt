@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -16,6 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
 import io.github.mobdev.R
 import io.github.mobdev.ui.adapter.ChannelAdapter
 import io.github.mobdev.ui.main.MainViewModel
@@ -37,6 +39,8 @@ class ChannelListFragment : Fragment() {
     private lateinit var stateMessageView: TextView
     private lateinit var retryButton: MaterialButton
     private lateinit var logoutButton: MaterialButton
+    private lateinit var openChannelInput: TextInputEditText
+    private lateinit var openChannelButton: MaterialButton
     private lateinit var stateLayout: View
 
     override fun onCreateView(
@@ -62,6 +66,8 @@ class ChannelListFragment : Fragment() {
         stateMessageView = view.findViewById(R.id.tvChannelsState)
         retryButton = view.findViewById(R.id.btnChannelsRetry)
         logoutButton = view.findViewById(R.id.btnLogout)
+        openChannelInput = view.findViewById(R.id.inputOpenChannel)
+        openChannelButton = view.findViewById(R.id.btnOpenChannel)
     }
 
     private fun setupList() {
@@ -80,6 +86,20 @@ class ChannelListFragment : Fragment() {
 
         logoutButton.setOnClickListener {
             viewModel.logout()
+        }
+
+        openChannelInput.doAfterTextChanged { editable ->
+            openChannelButton.isEnabled = !editable.isNullOrBlank()
+        }
+
+        openChannelButton.setOnClickListener {
+            val channelName = openChannelInput.text?.toString().orEmpty().trim()
+            if (channelName.isBlank()) {
+                return@setOnClickListener
+            }
+
+            openChannelInput.setText(channelName)
+            viewModel.selectChannel(channelName)
         }
     }
 

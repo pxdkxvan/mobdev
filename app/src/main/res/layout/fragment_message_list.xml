@@ -103,7 +103,10 @@
         android:id="@+id/tvSendError"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="6dp"
+        android:layout_marginBottom="8dp"
+        android:background="@color/slack_surface_variant"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
         android:textColor="@color/slack_error"
         android:visibility="gone" />
@@ -134,9 +137,13 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSend"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.MaterialComponents.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="18dp"
             android:text="@string/message_send" />
     </LinearLayout>
 </LinearLayout>
