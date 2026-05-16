@@ -1,3 +1,35 @@
 <resources>
-    <string name="app_name">mobdev</string>
+    <string name="app_name">mobdev chat</string>
+    <string name="login_title">Вход</string>
+    <string name="login_subtitle">Войдите в чат, чтобы открыть каналы и сообщения.</string>
+    <string name="login_username_label">Логин</string>
+    <string name="login_password_label">Пароль</string>
+    <string name="login_button">Войти</string>
+    <string name="login_invalid_credentials">Неверный логин или пароль</string>
+    <string name="login_network_error">Не удалось подключиться к серверу. Проверьте сеть и повторите попытку.</string>
+    <string name="login_unknown_error">Не удалось выполнить вход.</string>
+    <string name="channels_title">Каналы</string>
+    <string name="channels_retry">Обновить</string>
+    <string name="channels_empty">Список каналов пуст.</string>
+    <string name="channels_error">Не удалось загрузить каналы.</string>
+    <string name="logout">Выйти</string>
+    <string name="select_chat">Выберите чат</string>
+    <string name="select_chat_description">Список каналов находится слева.</string>
+    <string name="messages_empty">В этом канале пока нет сообщений.</string>
+    <string name="messages_error">Не удалось загрузить сообщения.</string>
+    <string name="messages_load_more_error">Не удалось подгрузить старые сообщения.</string>
+    <string name="messages_send_error">Не удалось отправить сообщение.</string>
+    <string name="message_input_hint">Напишите сообщение</string>
+    <string name="message_send">Отправить</string>
+    <string name="message_back">К каналам</string>
+    <string name="image_close">Закрыть</string>
+    <string name="image_open_description">Изображение из сообщения</string>
+    <string name="retry">Повторить</string>
+    <string name="session_expired">Сессия истекла. Войдите снова.</string>
+    <string name="field_required">Поле не должно быть пустым</string>
+    <string name="messages_loading_more">Загружаем старые сообщения…</string>
+    <string name="message_image_content_description">Изображение в сообщении</string>
+    <string name="message_author_you">Вы</string>
+    <string name="channel_item_content_description">Открыть канал %1$s</string>
+    <string name="message_list_content_description">Сообщения канала %1$s</string>
 </resources>

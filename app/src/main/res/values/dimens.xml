@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="content_spacing">12dp</dimen>
+    <dimen name="large_spacing">24dp</dimen>
+    <dimen name="channel_panel_width">280dp</dimen>
+    <dimen name="channel_item_corner_radius">18dp</dimen>
+    <dimen name="message_bubble_corner_radius">18dp</dimen>
+    <dimen name="message_image_corner_radius">16dp</dimen>
+    <dimen name="composer_corner_radius">22dp</dimen>
+    <dimen name="message_image_height">176dp</dimen>
+</resources>
